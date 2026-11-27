@@ -53,6 +53,10 @@ while [[ $# -gt 0 ]]; do
             env="ffmo"
             shift
             ;;
+        -ffmoctx)
+            env="ffmoctx"
+            shift
+            ;;
         -ff)
             env="ffmo"
             shift
@@ -158,12 +162,12 @@ echo "SEEDS": ${seeds_list[@]}
 echo "WANDB": $wandb
 echo "RESUME FROM": $resume_from
 echo "DATA PREFIX": $prefix_data
-if [[ "$env" != "ffmo" && "$env" != "mvc" && "$env" != "rw" && "$env" != "dst" && "$env" != "mine"  && "$env" != "hw" ]]; then
-    echo "Error: env must be one of: ffmo, mvc, rw, dst, mine, hw"
+if [[ "$env" != "ffmo" && "$env" != "ffmoctx" && "$env" != "mvc" && "$env" != "rw" && "$env" != "dst" && "$env" != "mine"  && "$env" != "hw" ]]; then
+    echo "Error: env must be one of: ffmoctx, ffmo, mvc, rw, dst, mine, hw"
     exit 1
 fi
-if [[ "$algo" != "pc" && "$algo" != "pbmorl" && "$algo" != "free" && "$algo" != "cpbmorl" && "$algo" != "apbmorl" ]]; then
-    echo "Error: algo must be one of: pbmorl, pc, free, cpbmorl, apbmorl"
+if [[ "$algo" != "pc" && "$algo" != "pbmorl" && "$algo" != "free" && "$algo" != "cpbmorl" && "$algo" != "apbmorl" && "$algo" != "ctxpbmorl" ]]; then
+    echo "Error: algo must be one of: pbmorl, pc, free, cpbmorl, apbmorl, ctxpbmorl"
     exit 1
 fi
 if [[ "$mode" != "all" && "$mode" != "gen" && "$mode" != "genrt" && "$mode" != "train"  && "$mode" != "eval" && "$mode" != "traineval" ]]; then
@@ -183,6 +187,9 @@ if [[ "$algo" == "pbmorl" ]]; then
 fi
 if [[ "$algo" == "cpbmorl" ]]; then
     pol="EnvelopeClusteredPBMORL"
+fi
+if [[ "$algo" == "ctxpbmorl" ]]; then
+    pol="EnvelopeCtxPBMORL"
 fi
 if [[ "$algo" == "apbmorl" ]]; then
     pol="EnvelopeAgentPBMORL"
@@ -239,6 +246,8 @@ fi
 
 NTRAJS=200
 if [[ "$env" == "ffmo" ]]; then
+    NTRAJS=200
+elif [[ "$env" == "ffmoctx" ]]; then
     NTRAJS=200
 elif [[ "$env" == "mvc" ]]; then
     NTRAJS=1000

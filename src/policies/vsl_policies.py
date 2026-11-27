@@ -227,7 +227,8 @@ class ValueSystemLearningPolicy():
             path.append(obs_in_state)
             t = 0
             while not (terminated or truncated) and (t_max is None or (t < t_max)):
-
+                print("AL", alignment_func_in_policy)
+                print("INFO NEXT", info, info_next)
                 action, policy_state = self.act(state_obs,  policy_state=policy_state, exploration=exploration,
                                                 stochastic=stochastic, alignment_function=alignment_func_in_policy)
                 state_obs, rew, terminated, truncated, info_next = self.env.step(

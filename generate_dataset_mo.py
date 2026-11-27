@@ -1,10 +1,12 @@
 import math
 import shutil
-from parsing import create_environments, make_env, parse_args_generate_dataset, parse_epsilon_params_from_json, parse_expert_policy_parameters, parse_society_data, parse_wrappers_from_json
+from parsing import create_environments, make_env, parse_args_generate_dataset, parse_epsilon_params_from_json, parse_expert_policy_parameters, parse_society_data
 from envs.multivalued_car_env import MVFS
 from morl_baselines.common.evaluation import seed_everything
 
-import scipy
+
+print("IMPORTS LOADED SEED")
+
 from scipy.stats import multivariate_normal
 import time
 from copy import deepcopy
@@ -17,9 +19,8 @@ import imitation.data
 import imitation.data.rollout
 import numpy as np
 
-from baraacuda.agents.mo_agents import MO_DQN
+print("IMPORTS LOADED NP")
 from defines import transform_weights_to_tuple
-from parsing import parse_args, parse_policy_approximator, parse_vectorizer_from_json
 from src.dataset_processing.utils import calculate_expert_policy_save_path
 from envs.firefighters_env_mo import FeatureSelectionFFEnv
 from src.dataset_processing.datasets import create_dataset
@@ -30,16 +31,13 @@ from src.dataset_processing.trajectories import save_trajectories
 from src.policies.mushroom_agent_mobaselines import MOBaselinesAgent, ProxyPolicy, obtain_trajectories_and_eval_mo
 from mushroom_rl.core import Core
 from src.utils import filter_none_args, load_json_config, sample_example_profiles
-import gymnasium as gym
-
 
 # from use_cases.roadworld_env_use_case.network_env import FeaturePreprocess, FeatureSelection
 from utils import dataset_to_trajectories, evaluate, pareto_front_with_duplicates, train, visualize_pareto_front
 
-
-from mo_gymnasium.wrappers.wrappers import MORecordEpisodeStatistics
 from collections import Counter
 
+print("IMPORTS LOADED")
 def parse_society_data_after_rl(society_data, pareto_front_and_weights_with_duplicates):
     # Select point in the front closest to the specified centroids and then puts randomly selected agents with the same pareto efficiency
     society_data['agents'] = []
@@ -234,8 +232,6 @@ if __name__ == "__main__":
     train_kwargs_restarted['epsilon_config'] = epsilon_config
 
     if parser_args.retrain and not mobaselines_agent.is_single_objective:
-        MO_DQN
-
         train_time = train(core=train_core,
                            agent_morl=mobaselines_agent,
                            epsilon_train=train_kwargs_restarted.get('epsilon_config', {'epsilon_train': 0.0}).get(

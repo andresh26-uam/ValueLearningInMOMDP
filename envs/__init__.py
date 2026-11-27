@@ -57,3 +57,9 @@ register(
     entry_point='envs.firefighters_env_mo:FireFightersEnvMO',
     max_episode_steps=50,
 )
+
+register(
+    id='FireFightersMO-CTX-v0',
+    entry_point='envs.firefighters_env_mo:FireFightersEnvMOCTX',
+    max_episode_steps=50,
+)

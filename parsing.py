@@ -632,6 +632,12 @@ def create_environments(make_env, parser_args, environment_data, alg_config, exp
             'initial_state_distribution': environment_data['initial_state_distribution'],
             # "horizon": environment_data['horizon']
         }
+    elif parser_args.environment == 'ffmoctx':
+        extra_kwargs = {
+            'feature_selection': FeatureSelectionFFEnv(environment_data['feature_selection']),
+            'initial_state_distribution': environment_data['initial_state_distribution'],
+            # "horizon": environment_data['horizon']
+        }
     elif parser_args.environment == 'rw':
         raise NotImplementedError("Old RW environment not supported anymore.")
         """extra_kwargs = {
@@ -701,7 +707,7 @@ def parse_args() -> Tuple[argparse.ArgumentParser, argparse._ArgumentGroup, argp
                                help='Society name in the society config file (overrides other defaults here, but not the command line arguments)')
 
     general_group.add_argument('-e', '--environment', type=str, required=True, choices=[
-                               'rw', 'ffmo', 'vrw', 'mvc', 'livroom', 'moral', 'dst', 'mine','hw'], help='environment (roadworld - rw, firefighters - ff, variable dest roadworld - vrw, multivalued car - mvc)')
+                               'rw', 'ffmo', 'ffmoctx', 'vrw', 'mvc', 'livroom', 'moral', 'dst', 'mine','hw'], help='environment (roadworld - rw, firefighters - ffmo, firefighters ctx-dep. - ffmoctx, variable dest roadworld - vrw, multivalued car - mvc)')
 
     general_group.add_argument('-df', '--discount_factor', type=float, default=1.0,
                                help='Discount factor. For some environments, it will be neglected as they need a specific discount factor.')

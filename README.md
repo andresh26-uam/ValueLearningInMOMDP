@@ -33,7 +33,7 @@ This is a development branch. The version of the code accepted at AAMAS 2026 is 
     - `pip install -r full_requirements.txt`
 
 ### If planning on modifying the full code (or found issues):
-1. Perform the steps 1-3 from "If not modifying the full code".
+1. Perform the steps 1-2 from "If not modifying the full code".
 1. Clone the following repositories in folder F.
     - `cd ..` (if needed to get to F)
     - Clone: [Baraacuda](https://github.com/ARAAC/baraacuda.git). Then, make sure to select the branch "andres-dev":
@@ -41,8 +41,14 @@ This is a development branch. The version of the code accepted at AAMAS 2026 is 
         - `git checkout andres-dev`
         - `cd ..`
         If have no access to the repository, try downloading the ZIP. If not possible, please send email to andres.holgado@urjc.es and I will provide try to provide you with the source code.
+    
     - Clone: [Imitation fork](https://github.com/andresh26-uam/imitationgym1.git)
+    - Install Imitation (inside the virtual env): `python -m pip install -e imitationgym1/`
+    - Install Baraacuda (inside the virtual env): `python -m pip install -e baraacuda/`
+
 1. Might need to install pycddlib: `sudo apt update & sudo apt install -y libcdd-dev libgmp-dev`
+
+1. Step 3 from "If not modifying the full code".
 
 1. Requirements.
     - Remove or comment the lines that automatically clone the previous github repos in `full_requirements.txt` (might be 15 and 62).

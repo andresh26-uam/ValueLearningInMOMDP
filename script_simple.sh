@@ -58,6 +58,10 @@ while [[ $# -gt 0 ]]; do
             env="ffmo"
             shift
             ;;
+        -ffmoctx)
+            env="ffmoctx"
+            shift
+            ;;
         -rw)
             env="rw"
             shift
@@ -160,12 +164,12 @@ echo "WANDB": $wandb
 echo "PREFIX=": $prefix
 echo "PREFIX DATA=": $prefix_data
 echo "DEBUGGING": $O
-if [[ "$env" != "ffmo" && "$env" != "mvc" && "$env" != "rw" && "$env" != "dst" && "$env" != "mine"  && "$env" != "hw" ]]; then
-    echo "Error: env must be one of: ffmo, mvc, rw, dst, mine, hw"
+if [[ "$env" != "ffmo" && "$env" != "ffmoctx" && "$env" != "mvc" && "$env" != "rw" && "$env" != "dst" && "$env" != "mine"  && "$env" != "hw" ]]; then
+    echo "Error: env must be one of: ffmo, ffmoctx, mvc, rw, dst, mine, hw"
     exit 1
 fi
-if [[ "$algo" != "pc" && "$algo" != "pbmorl" && "$algo" != "free" && "$algo" != "cpbmorl" && "$algo" != "apbmorl" ]]; then
-    echo "Error: algo must be one of: pbmorl, pc, free, cpbmorl, apbmorl"
+if [[ "$algo" != "pc" && "$algo" != "pbmorl" && "$algo" != "ctxpbmorl" && "$algo" != "free" && "$algo" != "cpbmorl" && "$algo" != "apbmorl" ]]; then
+    echo "Error: algo must be one of: pbmorl, pc, free, cpbmorl, apbmorl, ctxpbmorl"
     exit 1
 fi
 
@@ -189,6 +193,9 @@ if [[ "$algo" == "cpbmorl" ]]; then
 fi
 if [[ "$algo" == "apbmorl" ]]; then
     pol="EnvelopeAgentPBMORL"
+fi
+if [[ "$algo" == "ctxpbmorl" ]]; then
+    pol="EnvelopeCtxPBMORL"
 fi
 echo "NEW LEARNER POLICY": $pol
 

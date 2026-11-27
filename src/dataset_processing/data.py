@@ -61,13 +61,14 @@ class TrajectoryWithValueSystemRews(Trajectory):
     rews_real: np.ndarray
     dones: np.ndarray
     agent: str
+    context: np.ndarray
     @property
     def vs_rews(self):
         return self.rews
     @property
     def value_rews(self):
         return self.v_rews
-    
+        
     @property
     def vs_rews_real(self):
         return self.rews_real
