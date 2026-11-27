@@ -1,10 +1,12 @@
-# Value Learning in Markov Decision Processes
+# Value Learning in Markov Decision Processes (Context dependency)
 
-This repository contains the source code for the paper "Learning the Value Systems of Societies with Multi-objective Preference-based Inverse Reinforcement Learning", accepted at AAMAS 2026 ([OpenReview](https://openreview.net/forum?id=rnjBIMCO24)). Our algorithm, SVSL-P, observes a certain MOMDP envirnment, a given set of value labels and demonstrations of preferences of a (here, simulated) society of diverse agents with different value systems (multiobjective preference weights). Then, it simultaneously learns a reward vector for the MOMDP that implements a value alignment specification for the given set of values, a set of  upto `L` preference weights that describe the different preferences observed, a clustering of agents into these value systems, and a weight-dependent policy \(\Pi(s,a|W)\) that approximates the optimal policy for any given set of weights (in particular those selected as the clusters of the society). 
+Our algorithm, SVSL-P, observes a certain MOMDP envirnment, a given set of value labels and demonstrations of preferences of a (here, simulated) society of diverse agents with different value systems (multiobjective preference weights). Then, it simultaneously learns a reward vector for the MOMDP that implements a value alignment specification for the given set of values, a set of  upto `L` preference weights that describe the different preferences observed, a clustering of agents into these value systems, and a weight-dependent policy \(\Pi(s,a|W)\) that approximates the optimal policy for any given set of weights (in particular those selected as the clusters of the society).
+
+This branch now perfohas code for performing context dependent value system learning (on development).
 
 The repository includes the other algorithms used in the paper in the evaluation, namely Envelope Q-learning from MORL-baselines [MORL baselines](https://mo-gymnasium.farama.org/examples/morl_baselines/), a modification of our previous algorithm [Value Learning From Preferences](https://github.com/andresh26-uam/ValueLearningFromPreferences/tree/ECAI_VSL), and a custom implementation of [Preference-based Multi-Objective Reinforcement Learning](https://arxiv.org/html/2507.14066v1).
 
-This is the development branch. The version of the code accepted at AAMAS 2026 is available in the branch [AAMAS2026](https://github.com/andresh26-uam/ValueLearningInMOMDP/tree/AAMAS2026) and in the supplementary material of the OpenReview version.
+This is a development branch. The version of the code accepted at AAMAS 2026 is available in the branch [AAMAS2026](https://github.com/andresh26-uam/ValueLearningInMOMDP/tree/AAMAS2026) and in the supplementary material of the OpenReview version.
 
 ## Installation from GitHub
 
@@ -38,10 +40,14 @@ This is the development branch. The version of the code accepted at AAMAS 2026 i
         - `cd baraacuda`
         - `git checkout andres-dev`
         - `cd ..`
+        If have no access to the repository, try downloading the ZIP. If not possible, please send email to andres.holgado@urjc.es and I will provide try to provide you with the source code.
     - Clone: [Imitation fork](https://github.com/andresh26-uam/imitationgym1.git)
-4. Requirements.
-    - Remove or comment lines 89 and 95 in `full_requirements.txt`.
+1. Might need to install pycddlib: `sudo apt update & sudo apt install -y libcdd-dev libgmp-dev`
+
+1. Requirements.
+    - Remove or comment the lines that automatically clone the previous github repos in `full_requirements.txt` (might be 15 and 62).
     - `pip install -r full_requirements.txt`
+
 
 ## Installation of the static version in OpenReview
 
@@ -63,5 +69,7 @@ The code is not memory efficient, you need at least 16GB RAM (preferably 32GB) a
 - SVSL-P, MVC: `sh script.sh -mvc -trval -algo cpbmorl -L 15 -prefix "repr" -pdata ""  -seeds 26,27,28,29,30,31,32,33,35`
 - PbMORL, MVC: `sh script.sh -mvc -trval -algo pbmorl -L 15 -prefix "repr" -pdata "" -seeds 26,27,28,29,30,31,32,33,35`
 - SVSL, MVC: `sh script.sh -mvc -trval -algo pc -L 15 -prefix "repr" -pdata "" -seeds 26,27,28,29,30,31,32,33,35`
+
+- CTXVSL-P, FF: `sh script.sh -ffmo -trval -algo ctxpbmorl -L 10 -prefix "repr" -pdata "" -seeds 25,26,27,28,29`
 
 The results can be accessed, e.g., for the first case, under folder `results/ffmo/experiments/repr_cpbmorl_ffmo_EnvelopeClusteredPBMORL_from_envelope`.
