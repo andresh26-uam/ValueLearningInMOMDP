@@ -12,7 +12,7 @@ ascii-art==0.1.0
 asttokens==3.0.0
 attrs==25.3.0
 autograd==1.8.0
--e git+https://github.com/ARAAC/baraacuda.git@671a8cd06c3b25e2ea19c9e8a2d06b63daec6c6e#egg=baraacuda
+#-e git+https://github.com/ARAAC/baraacuda.git@671a8cd06c3b25e2ea19c9e8a2d06b63daec6c6e#egg=baraacuda
 blinker==1.9.0
 certifi==2025.7.14
 cffi==1.17.1
@@ -59,7 +59,7 @@ huggingface-sb3==3.0
 idna==3.10
 imageio==2.37.0
 imageio-ffmpeg==0.6.0
--e git+https://github.com/andresh26-uam/imitationgym1.git@a526e76fff4d165a2b04684f8d068e3b1ece9266#egg=imitation
+#-e git+https://github.com/andresh26-uam/imitationgym1.git@a526e76fff4d165a2b04684f8d068e3b1ece9266#egg=imitation
 importlib_metadata==8.7.0
 iniconfig==2.1.0
 interpret==0.6.10

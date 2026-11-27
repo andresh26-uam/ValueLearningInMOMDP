@@ -3,9 +3,6 @@ from abc import abstractmethod
 import abc
 from functools import partial
 from typing import Any, Callable, Dict, Generic, Iterable, Optional, SupportsFloat, Tuple, TypeVar, Union
-import imitation
-import imitation.util
-import imitation.util.sacred
 import torch
 from typing_extensions import override
 from numpy import ndarray
