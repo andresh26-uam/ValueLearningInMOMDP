@@ -695,19 +695,7 @@ class EnvelopePBMORL(EnvelopeCustomReward):
             
 
             if eval_env is not None and self.log and self.global_step % eval_freq == 0:
-                eval_weights = self.sample_eval_weights(num_eval_weights_for_front)
-                current_front = [
-                    self.policy_eval(eval_env, weights=ew, num_episodes=num_eval_episodes_for_front, log=self.log)[3]
-                    for ew in eval_weights
-                ]
-                log_all_multi_policy_metrics(
-                    current_front=current_front,
-                    hv_ref_point=ref_point,
-                    reward_dim=self.reward_dim,
-                    global_step=self.global_step,
-                    n_sample_weights=num_eval_weights_for_eval,
-                    ref_front=known_pareto_front,
-                )
+                self.evaluate_policy_metrics(eval_env, ref_point, known_pareto_front, num_eval_weights_for_front, num_eval_episodes_for_front, num_eval_weights_for_eval)
             if terminated or truncated:
                 obs, _ = self.env.reset()
                 num_episodes += 1
@@ -722,9 +710,29 @@ class EnvelopePBMORL(EnvelopeCustomReward):
 
             else:
                 obs = next_obs
+
+    def evaluate_policy_metrics(self, eval_env, ref_point, known_pareto_front, num_eval_weights_for_front, num_eval_episodes_for_front, num_eval_weights_for_eval):
+        eval_weights = self.sample_eval_weights(num_eval_weights_for_front)
+        current_front = [
+                    self.policy_eval(eval_env, weights=ew, num_episodes=num_eval_episodes_for_front, log=self.log)[3]
+                    for ew in eval_weights
+                ]
+        log_all_multi_policy_metrics(
+                    current_front=current_front,
+                    hv_ref_point=ref_point,
+                    reward_dim=self.reward_dim,
+                    global_step=self.global_step,
+                    n_sample_weights=num_eval_weights_for_eval,
+                    ref_front=known_pareto_front,
+                )
         #return super().train(total_timesteps, eval_env, ref_point, known_pareto_front, weight, total_episodes, reset_num_timesteps, eval_freq, num_eval_weights_for_front, num_eval_episodes_for_front, num_eval_weights_for_eval, reset_learning_starts, verbose)
-    def sample_new_weights(self, n, random=False):
-        return random_weights(self.reward_dim, n, dist="gaussian", rng=self.np_random)
+    def sample_new_weights(self, n, random=False, device=None, to_tensor=True):
+        if device is None:
+            device = self.device
+        weights = random_weights(self.reward_dim, n, dist="gaussian", rng=self.np_random)
+        if to_tensor:
+            weights = th.tensor(weights).float().to(device)
+        return weights
 
     def __sample_batch_experiences(self):
         return self.replay_buffer.sample(self.batch_size, to_tensor=True, device=self.device)

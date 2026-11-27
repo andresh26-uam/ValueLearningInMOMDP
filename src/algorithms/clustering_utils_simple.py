@@ -18,7 +18,7 @@ import torch as th
 
 from imitation.util import util
 
-def check_grounding_value_system_networks_consistency_with_optim(grounding: RewardVectorModule, value_system_per_cluster, optimizer, only_grounding: bool=False, copies: bool=False, check_grads: bool=False):
+def check_grounding_value_system_networks_consistency_with_optim(grounding: RewardVectorModule, value_system_per_cluster, optimizer, only_grounding: bool=False, should_be_copies: bool=False, check_grads: bool=False):
     if __debug__:
         """Checks if the optimizer parameters match the networks' parameters."""
         network_params = {param for param in grounding.parameters()}
@@ -26,6 +26,7 @@ def check_grounding_value_system_networks_consistency_with_optim(grounding: Rewa
         if not only_grounding:
             vs_params = {param for network in value_system_per_cluster for param in network.parameters()}
             if check_grads:
+
                 assert all([param.requires_grad for param in vs_params]), "Some value system parameters are missing in the optimizer."
             network_params.update({param for network in value_system_per_cluster for param in network.parameters()})
 
@@ -40,7 +41,7 @@ def check_grounding_value_system_networks_consistency_with_optim(grounding: Rewa
         
         
         #print(len(optimizer_params), len(network_params))
-        if not copies:
+        if not should_be_copies:
             assert optimizer_params == network_params, "Optimizer parameters do not match the networks' parameters."
         else:
             # Check that all parameter values are equal (not just references)
