@@ -721,7 +721,7 @@ def parse_args() -> Tuple[argparse.ArgumentParser, argparse._ArgumentGroup, argp
     alg_group = parser.add_argument_group('Algorithm-specific Parameters')
 
     general_group.add_argument('-a', '--algorithm', type=str, choices=[
-                               'pc', 'pbmorl', 'cpbmorl', 'apbmorl'], default='pc', help='Algorithm to use')
+                               'pc', 'pbmorl', 'cpbmorl', 'apbmorl', 'ctxpbmorl'], default='pc', help='Algorithm to use')
 
     env_group = parser.add_argument_group('environment-specific Parameters')
 

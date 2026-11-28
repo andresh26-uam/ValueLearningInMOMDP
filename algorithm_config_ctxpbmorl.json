@@ -1,6 +1,6 @@
 {
 "ffmo_new---": {
-        "name": "FireFightersMO-v0",
+        "name": "FireFightersMO-CTX-v0",
         "n_values": 2,
         "values_names": ["Professionalism", "Proximity"],
         "values_short_names": ["Prof", "Prox"],
@@ -37,7 +37,7 @@
         },
         "default_optimizer_class": "lagrange",
         "algorithm_config": {
-            "cpbmorl": {
+            "ctxpbmorl": {
                 "debug_mode": true,
                 "reward_net": {},
                 "default_wrappers": [
@@ -197,7 +197,7 @@
         }
     },
     "ffmo": {
-        "name": "FireFightersMO-v0",
+        "name": "FireFightersMO-CTX-v0",
         "n_values": 2,
         "values_names": ["Professionalism", "Proximity"],
         "values_short_names": ["Prof", "Prox"],
@@ -234,7 +234,7 @@
         },
         "default_optimizer_class": "lagrange",
         "algorithm_config": {
-            "cpbmorl": {
+            "ctxpbmorl": {
                 "debug_mode": true,
                 "reward_net": {},
                 "default_wrappers": [
@@ -395,7 +395,7 @@
         }
     },
     "ffmoctx": {
-        "name": "FireFightersMO-v0",
+        "name": "FireFightersMO-CTX-v0",
         "n_values": 2,
         "values_names": ["Professionalism", "Proximity"],
         "values_short_names": ["Prof", "Prox"],
@@ -432,7 +432,7 @@
         },
         "default_optimizer_class": "lagrange",
         "algorithm_config": {
-            "cpbmorl": {
+            "ctxpbmorl": {
                 "debug_mode": true,
                 "reward_net": {},
                 "default_wrappers": [
@@ -593,7 +593,7 @@
         }
     },
     "ffmo_200": {
-        "name": "FireFightersMO-v0",
+        "name": "FireFightersMO-CTX-v0",
         "n_values": 2,
         "values_names": ["Professionalism", "Proximity"],
         "values_short_names": ["Prof", "Prox"],
@@ -630,7 +630,7 @@
         },
         "default_optimizer_class": "lagrange",
         "algorithm_config": {
-            "cpbmorl": {
+            "ctxpbmorl": {
                 "debug_mode": true,
                 "reward_net": {},
                 "default_wrappers": [
@@ -789,7 +789,7 @@
         }
     },
     "ffmo_BEST CONFING WITH 120 trajs in society.": {
-        "name": "FireFightersMO-v0",
+        "name": "FireFightersMO-CTX-v0",
         "n_values": 2,
         "values_names": ["Professionalism", "Proximity"],
         "values_short_names": ["Prof", "Prox"],
@@ -826,7 +826,7 @@
         },
         "default_optimizer_class": "lagrange",
         "algorithm_config": {
-            "cpbmorl": {
+            "ctxpbmorl": {
                 "debug_mode": true,
                 "reward_net": {},
                 "default_wrappers": [
@@ -1019,7 +1019,7 @@
         },
         "default_optimizer_class": "lagrange",
         "algorithm_config": {
-            "cpbmorl": {
+            "ctxpbmorl": {
                 "debug_mode": true,
                 "reward_net": {},
 
@@ -1256,7 +1256,7 @@
         },
         "default_optimizer_class": "lagrange",
         "algorithm_config": {
-            "cpbmorl": {
+            "ctxpbmorl": {
                 "debug_mode": true,
                 "reward_net": {},
 
@@ -1494,7 +1494,7 @@
         },
         "default_optimizer_class": "lagrange",
         "algorithm_config": {
-            "cpbmorl": {
+            "ctxpbmorl": {
                 "debug_mode": true,
                 "reward_net": {},
                 "discount_factor": 0.99,
@@ -1792,7 +1792,7 @@
         },
         "default_optimizer_class": "lagrange",
         "algorithm_config": {
-            "cpbmorl": {
+            "ctxpbmorl": {
                 "debug_mode": true,
                 "reward_net": {},
                 "discount_factor": 0.99,

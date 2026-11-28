@@ -60,6 +60,6 @@ register(
 
 register(
     id='FireFightersMO-CTX-v0',
-    entry_point='envs.firefighters_env_mo:FireFightersEnvMOCTX',
+    entry_point='envs.firefighters_env_mo_ctx:FireFightersEnvMOCTX',
     max_episode_steps=50,
 )

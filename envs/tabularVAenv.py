@@ -297,7 +297,8 @@ class TabularVAMDP(ValueAlignedEnvironment):
         
         self._cur_state = None
         self._n_actions_taken = None
-        
+        print("SI SE USA ENV")
+        exit(1)
         # The following matrices should conform to the shapes below:
 
         # transition matrix: n_states x n_actions x n_states

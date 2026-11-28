@@ -800,6 +800,8 @@ class VAlignedDiscretePolicy(ValueSystemLearningPolicy):
             self.env: TabularVAMDP = base_envs.ExposePOMDPStateWrapper(env)
 
         self.expose_state = expose_state
+        print("SI SE USA")
+        exit(1)
 
     def reset(self, seed=None, state=None):
         policy_state = state if state is not None else 0

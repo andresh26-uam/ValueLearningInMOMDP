@@ -11,7 +11,7 @@ from matplotlib import pyplot as plt
 import numpy as np
 from morl_baselines.common.morl_algorithm import MOAgent
 from defines import transform_weights_to_tuple
-from src.algorithms.preference_based_vsl_lib import OPTION3, PreferenceModelClusteredVSL, discordance, probability_BT
+from src.algorithms.preference_based_vsl_lib import OPTION3, discordance, probability_BT
 from src.dataset_processing.data import VSLPreferenceDataset
 from src.reward_nets.vsl_reward_functions import RewardVectorModule, VectorModule, LinearAlignmentLayer, create_alignment_layer
 import torch as th

@@ -118,8 +118,8 @@ if __name__ == "__main__":
     seed_everything(parser_args.seed)
     environment_data = config[parser_args.environment]
 
-    society_config_env = society_config['ff' if parser_args.environment ==
-                                        'ffmo' else parser_args.environment]
+    society_config_env = society_config['ff' if parser_args.environment in
+                                        ['ffmo', 'ffmoctx'] else parser_args.environment]
     society_data = parse_society_data(parser_args, society_config_env)
 
     alg_config = environment_data['algorithm_config'][parser_args.algorithm]

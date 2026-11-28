@@ -50,7 +50,7 @@ def load_trajectories(dataset_name, ag, environment_data, society_data, override
                 torch.tensor(t.v_rews_real, dtype=override_dtype, requires_grad=False) if t.v_rews_real is not None else None,
                 torch.tensor(t.rews_real, dtype=override_dtype, requires_grad=False) if t.rews_real is not None else None,
                 torch.tensor(t.dones, dtype=np.float32, requires_grad=False),
-                agent=t.agent, context=np.array(t.context))
+                agent=t.agent)
 
         else:
             assert np.issubdtype(override_dtype, np.floating)
@@ -60,7 +60,7 @@ def load_trajectories(dataset_name, ag, environment_data, society_data, override
                 dones=np.array(t.dones, dtype=np.float32),
                 v_rews_real=np.array(t.v_rews_real, dtype=override_dtype) if t.v_rews_real is not None else None,
                 rews_real=np.array(t.rews_real, dtype=override_dtype) if t.rews_real is not None else None,
-                n_vals=t.n_vals, agent=t.agent, context=np.array(t.context))
+                n_vals=t.n_vals, agent=t.agent)
 
 
 
